@@ -1,50 +1,68 @@
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 
-                              https://maven.apache.org/xsd/settings-1.0.0.xsd">
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+          https://maven.apache.org/xsd/settings-1.0.0.xsd">
 
-    <servers>
-        <!-- Only needed if you deploy to hosted repo -->
-        <server>
-            <id>student-hosted</id>
-            <username>admin</username>
-            <password>admin</password>
-        </server>
-    </servers>
+    <!-- ===== Servers (for authentication) ===== -->
+   <servers>
+    <server>
+      <id>gitlab-maven</id>
+      <configuration>
+        <httpHeaders>
+          <property>
+            <name>Private-Token</name>
+            <value>glpat-qarR_oM6YpOELLv_QGSMCW86MQp1Omc2cHJ6Cw.01.121gz2dpt</value>
+          </property>
+        </httpHeaders>
+      </configuration>
+    </server>
+  </servers>
 
+    <!-- ===== Mirrors (redirect Maven Central to GitLab) ===== -->
     <mirrors>
         <mirror>
-            <id>student-group</id>
-            <mirrorOf>*</mirrorOf>
-            <url>http://172.17.0.2:8081/repository/student-group/</url>
+            <id>central</id>
+            <name>Maven Central</name>
+            <url>https://repo.maven.apache.org/maven2</url>
+            <mirrorOf>external:*</mirrorOf>
         </mirror>
     </mirrors>
 
     <profiles>
-    <profile>
-        <id>nexus-profile</id>
-        <repositories>
-            <repository>
-                <id>central</id>
-                <url>http://localhost:8081/repository/student-group/</url>
-                <releases><enabled>true</enabled></releases>
-                <snapshots><enabled>true</enabled></snapshots>
-            </repository>
-        </repositories>
-        <pluginRepositories>
-            <pluginRepository>
-                <id>central</id>
-                <url>http://localhost:8081/repository/student-group/</url>
-                <releases><enabled>true</enabled></releases>
-                <snapshots><enabled>true</enabled></snapshots>
-            </pluginRepository>
-        </pluginRepositories>
-    </profile>
-</profiles>
-<activeProfiles>
-    <activeProfile>nexus-profile</activeProfile>
-</activeProfiles>
+        <profile>
+            <id>default-repositories</id>
 
+            <repositories>
+                <repository>
+                    <id>gitlab-maven</id>
+                    <url>https://gitlab.com/api/v4/projects/76294337/packages/maven</url>
+                    <releases><enabled>true</enabled></releases>
+                    <snapshots>
+                        <enabled>true</enabled> <updatePolicy>always</updatePolicy> </snapshots>
+                </repository>
 
+                <repository>
+                    <id>central</id>
+                    <url>https://repo.maven.apache.org/maven2</url>
+                    <releases><enabled>true</enabled></releases>
+                    <snapshots><enabled>false</enabled></snapshots> </repository>
+            </repositories>
+
+            <pluginRepositories>
+                <pluginRepository>
+                    <id>gitlab-maven-plugins</id>
+                    <url>https://gitlab.com/api/v4/projects/76294337/packages/maven</url>
+                </pluginRepository>
+                <pluginRepository>
+                    <id>central-plugins</id>
+                    <url>https://repo.maven.apache.org/maven2</url>
+                </pluginRepository>
+            </pluginRepositories>
+        </profile>
+    </profiles>
+
+    <activeProfiles>
+        <activeProfile>default-repositories</activeProfile>
+    </activeProfiles>
 
 </settings>

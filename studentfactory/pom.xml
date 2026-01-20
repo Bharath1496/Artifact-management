@@ -12,7 +12,7 @@
         <dependency>
             <groupId>com.dyashin</groupId>
             <artifactId>studentbuilder</artifactId>
-            <version>1</version>
+            <version>1-SNAPSHOT</version>
         </dependency>
     </dependencies>
     <properties>
@@ -20,17 +20,40 @@
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <repositories>
+        <repository>
+            <id>central</id>
+            <name>Maven Central Repository</name>
+            <url>https://repo.maven.apache.org/maven2</url>
+        </repository>
+        <repository>
+            <id>gitlab-maven</id>
+            <url>https://gitlab.com/api/v4/projects/76294337/packages/maven</url>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+        </repository>
+    </repositories>
     <distributionManagement>
         <repository>
-            <id>student-hosted</id>
-            <url>http://localhost:8081/repository/student-hosted/</url>
+            <!-- For release versions -->
+            <id>gitlab-maven</id>
+            <name>GitLab Maven Releases</name>
+            <url>https://gitlab.com/api/v4/projects/76294337/packages/maven</url>
         </repository>
-
         <snapshotRepository>
-            <id>student-hosted</id>
-            <url>http://localhost:8081/repository/student-hosted/</url>
+            <!-- For snapshot versions -->
+            <id>gitlab-maven</id>
+            <name>GitLab Maven Snapshots</name>
+            <url>https://gitlab.com/api/v4/projects/76294337/packages/maven</url>
         </snapshotRepository>
     </distributionManagement>
+
+
 
 
 </project>
