@@ -6,7 +6,7 @@
 
     <groupId>com.dyashin</groupId>
     <artifactId>studentfactory</artifactId>
-    <version>1</version>
+    <version>1-SNAPSHOT</version>
 
     <dependencies>
         <dependency>
@@ -20,6 +20,17 @@
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+    <distributionManagement>
+        <repository>
+            <id>student-hosted</id>
+            <url>http://localhost:8081/repository/student-hosted/</url>
+        </repository>
+
+        <snapshotRepository>
+            <id>student-hosted</id>
+            <url>http://localhost:8081/repository/student-hosted/</url>
+        </snapshotRepository>
+    </distributionManagement>
 
 
 </project>

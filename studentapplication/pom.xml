@@ -12,12 +12,12 @@
         <dependency>
             <groupId>com.dyashin</groupId>
             <artifactId>studentbuilder</artifactId>
-            <version>1</version>
+            <version>1-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>com.dyashin</groupId>
             <artifactId>studentfactory</artifactId>
-            <version>1</version>
+            <version>1-SNAPSHOT</version>
         </dependency>
     </dependencies>
 

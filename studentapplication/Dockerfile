@@ -10,20 +10,13 @@ RUN apt-get update && apt-get install -y wget curl tar \
     && tar -xzf apache-maven-3.8.5-bin.tar.gz -C /opt \
     && ln -s /opt/apache-maven-3.8.5/bin/mvn /usr/bin/mvn
 
-# Set build arg for local Maven repo
-ARG M2_REPO=/root/.m2
+# Copy only studentapplication
+COPY . /app/studentapplication
+# Copy custom settings.xml
+COPY settings.xml /root/.m2/settings.xml
 
-# Copy all projects from root
-COPY studentbuilder /app/studentbuilder
-COPY studentfactory /app/studentfactory
-COPY studentapplication /app/studentapplication
-
-# Use host .m2 repo for projects 1 & 2
-RUN mvn -f /app/studentbuilder/pom.xml -Dmaven.repo.local=$M2_REPO install -DskipTests
-RUN mvn -f /app/studentfactory/pom.xml -Dmaven.repo.local=$M2_REPO install -DskipTests
-
-
-RUN mvn -f /app/studentapplication/pom.xml -Dmaven.repo.local=$M2_REPO clean package -DskipTests
+# Build studentapplication using Nexus
+RUN mvn -s /root/.m2/settings.xml -f /app/studentapplication/pom.xml clean package -DskipTests
 
 # ----------- RUNTIME STAGE -----------
 FROM eclipse-temurin:21-jre

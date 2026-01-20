@@ -10,7 +10,28 @@
 
     <groupId>com.dyashin</groupId>
     <artifactId>studentbuilder</artifactId>
-    <version>1</version>
+    <version>1-SNAPSHOT</version>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.30</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <distributionManagement>
+        <repository>
+            <id>student-hosted</id>
+            <url>http://localhost:8081/repository/student-hosted/</url>
+        </repository>
+
+        <snapshotRepository>
+            <id>student-hosted</id>
+            <url>http://localhost:8081/repository/student-hosted/</url>
+        </snapshotRepository>
+    </distributionManagement>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
